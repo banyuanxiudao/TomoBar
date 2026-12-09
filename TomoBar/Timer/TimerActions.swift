@@ -13,6 +13,14 @@ extension TBTimer {
 
         paused = !paused
 
+        if let focus = PauseFocusPolicy.focusState(
+            isPaused: paused,
+            isWorking: isWorking,
+            focusOnWork: currentPresetInstance.focusOnWork
+        ) {
+            dnd.set(focus: focus)
+        }
+
         if paused {
             if isWorking {
                 player.stopTicking()
