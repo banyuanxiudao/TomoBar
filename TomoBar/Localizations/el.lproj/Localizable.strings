@@ -55,6 +55,7 @@
 "SettingsView.timer.backgroundOpacity.label" = "Αδιαφάνεια φόντου";
 
 "SettingsView.alert.mode.label" = "Λειτουργία ειδοποίησης";
+"SettingsView.alert.breakReminder.label" = "Υπενθύμιση διαλείμματος μετά την εργασία";
 "SettingsView.alert.mode.notify.label" = "Ειδοποίηση";
 "SettingsView.alert.mode.fullScreen.label" = "Πλήρης";
 "SettingsView.alert.notifyStyle.label" = "Στυλ ειδοποίησης";
@@ -114,3 +115,5 @@
 "MaskNotification.restFinished.shortBreak.title" = "Το μικρό διάλειμμα τελείωσε";
 "MaskNotification.restFinished.longBreak.title" = "Το μεγάλο διάλειμμα τελείωσε";
 "MaskNotification.restFinished.instruction" = "Κλικ για έναρξη εργασίας, διπλό κλικ για παράλειψη εργασίας";
+
+"BreakReminder.title" = "Κάνε ένα διάλειμμα";

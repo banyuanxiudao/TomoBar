@@ -50,12 +50,15 @@ extension TBTimer {
         // Display accuracy is not affected because onTimerTick uses wall-clock
         // calculation (finishTime.timeIntervalSince(Date())) rather than
         // counting ticks.
+        timer?.cancel()
+        let intervalID = breakReminderPolicy.beginInterval()
         let queue = DispatchQueue(label: "Timer")
-        timer = DispatchSource.makeTimerSource(flags: [], queue: queue)
-        timer!.schedule(deadline: .now(), repeating: .seconds(1), leeway: .milliseconds(200))
-        timer!.setEventHandler(handler: onTimerTick)
-        timer!.setCancelHandler(handler: onTimerCancel)
-        timer!.resume()
+        let source = DispatchSource.makeTimerSource(flags: [], queue: queue)
+        timer = source
+        source.schedule(deadline: .now(), repeating: .seconds(1), leeway: .milliseconds(200))
+        source.setEventHandler { [self] in onTimerTick(intervalID: intervalID) }
+        source.setCancelHandler(handler: onTimerCancel)
+        source.resume()
     }
 
     func stopTimer() {

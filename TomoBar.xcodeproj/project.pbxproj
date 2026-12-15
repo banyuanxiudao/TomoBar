@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		32A48066BEDB4CDEB63220E1 /* BreakReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A48066BEDB4CDEB63220E3 /* BreakReminder.swift */; };
+		32A48066BEDB4CDEB63220E2 /* Tomo.png in Resources */ = {isa = PBXBuildFile; fileRef = 32A48066BEDB4CDEB63220E4 /* Tomo.png */; };
 		41866048537C0B32516927A0 /* Big.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0650CBA06EAD3CA9018708D6 /* Big.swift */; };
 		587E947357720E2EA2CBB413 /* Defaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DF64F554F1C157AD592EBE3 /* Defaults.swift */; };
 		6747514A2B0AF3150924CF96 /* SoundsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BD9E7231FCE6FB874D7A9BD /* SoundsView.swift */; };
@@ -37,6 +39,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		32A48066BEDB4CDEB63220E3 /* BreakReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakReminder.swift; sourceTree = "<group>"; };
+		32A48066BEDB4CDEB63220E4 /* Tomo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AppIcon.icon/Assets/Tomo.png; sourceTree = "<group>"; };
 		0650CBA06EAD3CA9018708D6 /* Big.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Big.swift; sourceTree = "<group>"; };
 		0CAC8EAFBA04788F15B696AF /* Custom.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Custom.swift; sourceTree = "<group>"; };
 		51543A78C6944F560C7CA005 /* CustomComponents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CustomComponents.swift; sourceTree = "<group>"; };
@@ -117,6 +121,7 @@
 			isa = PBXGroup;
 			children = (
 				BDE6ED5F2EC117EC00D20AEC /* AppIcon.icon */,
+				32A48066BEDB4CDEB63220E4 /* Tomo.png */,
 				BDE6ED392EC109CE00D20AEC /* Info.plist */,
 				8A21B79427EE31A30009E5DB /* TomoBar.entitlements */,
 				8A21B78B27EE31A20009E5DB /* App.swift */,
@@ -152,6 +157,7 @@
 				8AA5B3F12812A74600BE1A6C /* System.swift */,
 				88B89C3AD8E237A507BC3532 /* Custom */,
 				0CAC8EAFBA04788F15B696AF /* Custom.swift */,
+				32A48066BEDB4CDEB63220E3 /* BreakReminder.swift */,
 			);
 			path = Notifications;
 			sourceTree = "<group>";
@@ -254,6 +260,7 @@
 				8A21B79027EE31A30009E5DB /* Assets.xcassets in Resources */,
 				BDE6ED3A2EC109CE00D20AEC /* Info.plist in Resources */,
 				BDE6ED602EC117EC00D20AEC /* AppIcon.icon in Resources */,
+				32A48066BEDB4CDEB63220E2 /* Tomo.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -342,6 +349,7 @@
 				E6EE380A7510B028577A56D2 /* Small.swift in Sources */,
 				41866048537C0B32516927A0 /* Big.swift in Sources */,
 				F86C72692C46404A1D4A7933 /* Custom.swift in Sources */,
+				32A48066BEDB4CDEB63220E1 /* BreakReminder.swift in Sources */,
 				587E947357720E2EA2CBB413 /* Defaults.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

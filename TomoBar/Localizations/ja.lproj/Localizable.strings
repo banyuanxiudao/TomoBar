@@ -55,6 +55,7 @@
 "SettingsView.timer.backgroundOpacity.label" = "背景の不透明度";
 
 "SettingsView.alert.mode.label" = "アラートモード";
+"SettingsView.alert.breakReminder.label" = "作業終了時に休憩を通知";
 "SettingsView.alert.mode.notify.label" = "通知";
 "SettingsView.alert.mode.fullScreen.label" = "フル";
 "SettingsView.alert.notifyStyle.label" = "通知スタイル";
@@ -114,3 +115,5 @@
 "MaskNotification.restFinished.shortBreak.title" = "短い休憩が終わりました";
 "MaskNotification.restFinished.longBreak.title" = "長い休憩が終わりました";
 "MaskNotification.restFinished.instruction" = "クリックで作業を開始、ダブルクリックで作業をスキップ";
+
+"BreakReminder.title" = "ひと休みしましょう";

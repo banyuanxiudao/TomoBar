@@ -17,6 +17,7 @@ enum Default {
     // Alerts
     static let alertMode = AlertMode.notify
     static let notifyStyle = NotifyStyle.big
+    static let showBreakReminder = false
     static let customBackgroundOpacity = 7
     static let maskBlockActions = false
     static let maskAutoResumeWork = false

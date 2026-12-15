@@ -34,6 +34,7 @@ struct TimerPreset: Codable {
 class TBTimer: ObservableObject {
     @AppStorage("appLanguage") var appLanguage = Default.appLanguage
     @AppStorage("startTimerOnLaunch") var startTimerOnLaunch = Default.startTimerOnLaunch
+    @AppStorage("showBreakReminder") var showBreakReminder = Default.showBreakReminder
     @AppStorage("showTimerMode") var showTimerMode = Default.showTimerMode
     @AppStorage("timerFontMode") var timerFontMode = Default.timerFontMode
     @AppStorage("grayBackgroundOpacity") var grayBackgroundOpacity = Default.grayBackgroundOpacity
@@ -55,6 +56,7 @@ class TBTimer: ObservableObject {
         set { presetsData = (try? JSONEncoder().encode(newValue)) ?? Data() }
     }
     let overrunTimeLimit: Double = -60
+    var breakReminderPolicy = BreakReminderPolicy()
 
     public let player = TBPlayer()
     public lazy var notify = TBNotify(

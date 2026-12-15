@@ -55,6 +55,7 @@
 "SettingsView.timer.backgroundOpacity.label" = "Прозрачность фона";
 
 "SettingsView.alert.mode.label" = "Уведомления";
+"SettingsView.alert.breakReminder.label" = "Напоминание об отдыхе после работы";
 "SettingsView.alert.mode.notify.label" = "Окно";
 "SettingsView.alert.mode.fullScreen.label" = "Полный";
 "SettingsView.alert.notifyStyle.label" = "Стиль";
@@ -114,3 +115,5 @@
 "MaskNotification.restFinished.shortBreak.title" = "Короткий перерыв окончен";
 "MaskNotification.restFinished.longBreak.title" = "Длинный перерыв окончен";
 "MaskNotification.restFinished.instruction" = "Клик чтобы начать работу, двойной клик чтобы пропустить работу";
+
+"BreakReminder.title" = "Сделайте перерыв";

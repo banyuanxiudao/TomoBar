@@ -55,6 +55,7 @@
 "SettingsView.timer.backgroundOpacity.label" = "背景不透明度";
 
 "SettingsView.alert.mode.label" = "提醒模式";
+"SettingsView.alert.breakReminder.label" = "工作到时提醒休息";
 "SettingsView.alert.mode.notify.label" = "通知";
 "SettingsView.alert.mode.fullScreen.label" = "全";
 "SettingsView.alert.notifyStyle.label" = "通知样式";
@@ -114,3 +115,5 @@
 "MaskNotification.restFinished.shortBreak.title" = "短休息结束";
 "MaskNotification.restFinished.longBreak.title" = "长休息结束";
 "MaskNotification.restFinished.instruction" = "单击开始工作，双击跳过工作";
+
+"BreakReminder.title" = "休息一下";

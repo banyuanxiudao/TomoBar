@@ -95,6 +95,11 @@ struct SettingsView: View {
             case .disabled:
                 EmptyView()
             }
+            Toggle(isOn: $timer.showBreakReminder) {
+                Text(NSLocalizedString("SettingsView.alert.breakReminder.label",
+                                       comment: "Break reminder toggle label"))
+                    .frameInfinityLeading()
+            }.toggleStyle(.switch)
             Toggle(isOn: $timer.startTimerOnLaunch) {
                 Text(NSLocalizedString("SettingsView.app.startTimerOnLaunch.label",
                                        comment: "Start timer on launch label"))

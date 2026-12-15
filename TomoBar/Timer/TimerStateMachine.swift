@@ -199,12 +199,10 @@ extension TBTimer {
         updateDisplay()  // Show 00:00
     }
 
-    func onTimerTick() {
+    func onTimerTick(intervalID: UUID) {
         /* Cannot publish updates from background thread */
         DispatchQueue.main.async { [self] in
-            if paused {
-                return
-            }
+            guard timer != nil, breakReminderPolicy.intervalID == intervalID, !paused else { return }
 
             updateDisplay()
             let timeLeft = finishTime.timeIntervalSince(Date())
@@ -216,11 +214,53 @@ extension TBTimer {
                 if timeLeft < overrunTimeLimit {
                     stateMachine <-! .startStop
                 } else {
-                    // Check if this should be a session completion
-                    let isSessionCompleted = isSessionCompleted(for: stateMachine.state)
-                    stateMachine <-! (!isSessionCompleted ? .intervalCompleted : .sessionCompleted)
+                    completeExpiredInterval(intervalID: intervalID)
                 }
             }
+        }
+    }
+
+    @MainActor private func completeExpiredInterval(intervalID: UUID) {
+        let fromState = stateMachine.state
+        let endsSession = isSessionCompleted(for: fromState)
+        let replacesFullScreenRestStart = !endsSession && notify.alertMode == .fullScreen
+        let shouldRemind = breakReminderPolicy.workDidExpire(
+            isWorking: fromState == .work,
+            isEnabled: showBreakReminder || replacesFullScreenRestStart
+        )
+        let showsRestFinishedReminder = !endsSession && notify.alertMode == .fullScreen
+            && (fromState == .shortRest || fromState == .longRest)
+        let replacement = (shouldRemind || showsRestFinishedReminder) ? BreakReminderPolicy.ReplacesCompletionAlert() : nil
+        let event: TBStateMachineEvents = endsSession ? .sessionCompleted : .intervalCompleted
+        guard stateMachine.tryEvent(event, userInfo: replacement) else { return }
+
+        if showsRestFinishedReminder {
+            notify.mask.hide()
+            let titleKey = fromState == .longRest
+                ? "MaskNotification.restFinished.longBreak.title"
+                : "MaskNotification.restFinished.shortBreak.title"
+            if stateMachine.state == fromState && paused {
+                notify.showBreakReminder(titleKey: titleKey) { [weak self] in
+                    guard let self, self.breakReminderPolicy.intervalID == intervalID,
+                          self.stateMachine.state == fromState, self.paused, self.pausedTimeRemaining <= 0 else { return }
+                    self.handleUserChoiceAction(.nextInterval)
+                }
+            } else {
+                notify.showBreakReminder(titleKey: titleKey)
+            }
+            return
+        }
+
+        guard shouldRemind else { return }
+        if stateMachine.state == .work && paused {
+            notify.showBreakReminder { [weak self] in
+                guard let self, self.breakReminderPolicy.intervalID == intervalID,
+                      self.isWorking, self.paused, self.pausedTimeRemaining <= 0,
+                      !self.notify.shouldAutoTransition(from: .work) else { return }
+                self.notify.showUserChoice(for: .work, nextIsLongRest: self.nextIntervalIsLongRest())
+            }
+        } else {
+            notify.showBreakReminder()
         }
     }
 
@@ -322,7 +362,11 @@ extension TBTimer {
                             ctx.fromState == .work
 
         if isAutoTransition || shouldShowMask {
-            notify.showRestStarted(isLong: isLongRest)
+            if ctx.userInfo is BreakReminderPolicy.ReplacesCompletionAlert {
+                notify.mask.hide()
+            } else {
+                notify.showRestStarted(isLong: isLongRest)
+            }
         }
         setStateIcon()
         startStateTimer()
@@ -344,16 +388,19 @@ extension TBTimer {
         if ctx.fromState == ctx.toState {
             pauseForUserChoice()
 
-            // Show notification for user to choose next action
-            notify.showUserChoice(
-                for: stateMachine.state,
-                nextIsLongRest: nextIntervalIsLongRest()
-            )
+            if !(ctx.userInfo is BreakReminderPolicy.ReplacesCompletionAlert) {
+                notify.showUserChoice(
+                    for: stateMachine.state,
+                    nextIsLongRest: nextIntervalIsLongRest()
+                )
+            }
         }
     }
 
     private func onSessionCompleted(context ctx: TBStateMachine.Context) {
-        notify.showSessionCompleted()
+        if !(ctx.userInfo is BreakReminderPolicy.ReplacesCompletionAlert) {
+            notify.showSessionCompleted()
+        }
     }
 
     private func onSkipEvent(context ctx: TBStateMachine.Context) {

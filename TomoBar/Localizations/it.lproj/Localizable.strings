@@ -55,6 +55,7 @@
 "SettingsView.timer.backgroundOpacity.label" = "Opacità dello sfondo";
 
 "SettingsView.alert.mode.label" = "Modalità allarme";
+"SettingsView.alert.breakReminder.label" = "Promemoria di pausa dopo il lavoro";
 "SettingsView.alert.mode.notify.label" = "Notifica";
 "SettingsView.alert.mode.fullScreen.label" = "Intero";
 "SettingsView.alert.notifyStyle.label" = "Stile notifica";
@@ -114,3 +115,5 @@
 "MaskNotification.restFinished.shortBreak.title" = "La pausa breve è finita";
 "MaskNotification.restFinished.longBreak.title" = "La pausa lunga è finita";
 "MaskNotification.restFinished.instruction" = "Clic per iniziare il lavoro, doppio clic per saltare il lavoro";
+
+"BreakReminder.title" = "Fai una pausa";

@@ -55,6 +55,7 @@
 "SettingsView.timer.backgroundOpacity.label" = "Arka plan opaklığı";
 
 "SettingsView.alert.mode.label" = "Uyarı modu";
+"SettingsView.alert.breakReminder.label" = "Çalışma bitince mola hatırlatıcısı";
 "SettingsView.alert.mode.notify.label" = "Bildir";
 "SettingsView.alert.mode.fullScreen.label" = "Tam";
 "SettingsView.alert.notifyStyle.label" = "Bildirim stili";
@@ -114,3 +115,5 @@
 "MaskNotification.restFinished.shortBreak.title" = "Kısa mola bitti";
 "MaskNotification.restFinished.longBreak.title" = "Uzun mola bitti";
 "MaskNotification.restFinished.instruction" = "Çalışmaya başlamak için tıkla, çalışmayı atlamak için çift tıkla";
+
+"BreakReminder.title" = "Bir mola ver";

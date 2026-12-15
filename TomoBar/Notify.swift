@@ -9,14 +9,21 @@ enum NotifyStyle: String, CaseIterable, DropdownDescribable {
 }
 
 class TBNotify: ObservableObject {
-    @AppStorage("alertMode") var alertMode = Default.alertMode
-    @AppStorage("notifyStyle") var notifyStyle = Default.notifyStyle
+    @AppStorage var alertMode: AlertMode
+    @AppStorage var notifyStyle: NotifyStyle
 
     let system: SystemNotifyHelper
     let custom: CustomNotifyHelper
     let mask: MaskHelper
+    @MainActor private lazy var breakReminder = BreakReminder()
 
-    init(skipHandler: @escaping () -> Void, userChoiceHandler: @escaping (UserChoiceAction) -> Void) {
+    @MainActor func showBreakReminder(titleKey: String = "BreakReminder.title", onDismiss: (() -> Void)? = nil) {
+        breakReminder.show(titleKey: titleKey, onDismiss: onDismiss)
+    }
+
+    init(skipHandler: @escaping () -> Void, userChoiceHandler: @escaping (UserChoiceAction) -> Void, defaults: UserDefaults? = nil) {
+        _alertMode = AppStorage(wrappedValue: Default.alertMode, "alertMode", store: defaults)
+        _notifyStyle = AppStorage(wrappedValue: Default.notifyStyle, "notifyStyle", store: defaults)
         self.system = SystemNotifyHelper(skipHandler: skipHandler)
         self.custom = CustomNotifyHelper(userChoiceHandler: userChoiceHandler)
         self.mask = MaskHelper(skipHandler: skipHandler, userChoiceHandler: userChoiceHandler)
@@ -41,10 +48,7 @@ class TBNotify: ObservableObject {
             // small/big windows
             custom.showIntervalComplete(state: state, nextIsLongRest: nextIsLongRest, notifyStyle: notifyStyle)
 
-        case .fullScreen:
-            mask.show(isLong: state == .longRest, isRestStarted: false)
-
-        case .disabled:
+        case .fullScreen, .disabled:
             return
         }
     }

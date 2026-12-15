@@ -55,6 +55,7 @@
 "SettingsView.timer.backgroundOpacity.label" = "Background opacity";
 
 "SettingsView.alert.mode.label" = "Alert mode";
+"SettingsView.alert.breakReminder.label" = "Break reminder after work";
 "SettingsView.alert.mode.notify.label" = "Notify";
 "SettingsView.alert.mode.fullScreen.label" = "Full";
 "SettingsView.alert.notifyStyle.label" = "Notification style";
@@ -114,3 +115,5 @@
 "MaskNotification.restFinished.shortBreak.title" = "Short break is over";
 "MaskNotification.restFinished.longBreak.title" = "Long break is over";
 "MaskNotification.restFinished.instruction" = "Click to start work, double-click to skip work";
+
+"BreakReminder.title" = "Take a break";
